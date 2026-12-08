@@ -19,6 +19,24 @@ Next: [Step 5, deploy to Vercel](../../STUDENT_GUIDE.md#step-5-deploy-to-vercel)
 | `tests/csv.test.ts` | CSV export: header, order, commas/quotes, spreadsheet formula protection, file name |
 | `tests/events.test.ts` | Creating an event, date formatting |
 | `tests/db.test.ts` | Check-ins saved to disk, duplicates still caught after reloading |
+| `tests/demo-store.test.ts` | Demo mode: sample event, create event, check-in, duplicates, reset, never touches the server's data |
+| `tests/demo-mode-server.test.ts` | Demo mode: the server refuses every write, even if called directly |
+
+## Demo mode
+
+The public live demo at [aggie-check-in-demo.vercel.app](https://aggie-check-in-demo.vercel.app) is this app built with `NEXT_PUBLIC_DEMO_MODE=1`:
+
+- Everything is saved in the visitor's browser (localStorage), starting with a sample event, "Demo: Grok Build Night", and a few made-up attendees. A banner says "Demo: data stays in your browser."
+- The server never saves anything: server actions, the attendee list API and the CSV route are all switched off.
+- The check-in link only works on the same device (for example, in a new tab), because that's where the event is saved.
+
+Try it locally:
+
+```bash
+NEXT_PUBLIC_DEMO_MODE=1 npm run dev
+```
+
+(Windows PowerShell: `$env:NEXT_PUBLIC_DEMO_MODE=1; npm run dev`.) The demo code lives in `lib/demo-store.ts` and `app/_demo/`.
 
 ## Heads-up before using this for a real event
 
