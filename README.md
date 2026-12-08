@@ -10,6 +10,8 @@ Everything you need to run a 90-minute build night at Texas A&M, co-hosted by st
 
 It runs on a laptop with `npm install && npm run dev`. No API keys, no database to set up, and it deploys to Vercel at the end.
 
+**Try the live demo: [aggie-check-in-demo.vercel.app](https://aggie-check-in-demo.vercel.app)**. It's the finished app in demo mode: everything stays in your browser, so nothing you type is public. On campus Wi-Fi, `.vercel.app` links can fail with a certificate error; open it on cellular instead.
+
 ## Who it's for
 
 - **Students:** mostly non-CS majors who have never coded. If you can install an app and type into a chat box, you can do this. → **[Student Guide](STUDENT_GUIDE.md)**
@@ -62,7 +64,7 @@ Each app folder is a standalone Next.js + TypeScript project with its own `packa
 
 ## Tests and CI
 
-The finished app has 25 tests covering check-in, **duplicate check-in**, and **CSV export**, plus event creation and the data store:
+The finished app has 43 tests covering check-in, **duplicate check-in**, and **CSV export**, plus event creation, the data store, and demo mode:
 
 ```bash
 cd checkpoints/4-csv-export
@@ -70,7 +72,7 @@ npm install
 npm test
 ```
 
-GitHub Actions runs `npm ci`, the tests, `next build`, and a type check on every push and pull request.
+GitHub Actions runs `npm ci`, the tests, `next build`, a type check, and a demo-mode build on every push and pull request.
 
 ## How it works (for the curious)
 

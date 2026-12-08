@@ -182,7 +182,7 @@ Then try it: create an event called "Test Night" and click around.
 
 **Common mistake:** the button opens a page full of comma-separated text instead of downloading a file. The server isn't telling the browser "this is a download." Tell the agent: *"The CSV opens in the browser. Send it with a Content-Disposition: attachment header so it downloads."*
 
-**Behind? Jump in:** [`checkpoints/4-csv-export`](checkpoints/4-csv-export). This is the finished app, and it has tests: run `npm test` to see 25 green checks (needs Node 22 or newer).
+**Behind? Jump in:** [`checkpoints/4-csv-export`](checkpoints/4-csv-export). This is the finished app, and it has tests: run `npm test` to see 43 green checks (needs Node 22 or newer).
 
 ---
 

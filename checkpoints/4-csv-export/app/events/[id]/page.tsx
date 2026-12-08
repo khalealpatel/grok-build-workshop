@@ -6,12 +6,15 @@ import { readDb } from "@/lib/db";
 import { formatEventDate } from "@/lib/events";
 import { checkInUrl } from "@/lib/checkin-url";
 import { AttendeeList } from "./AttendeeList";
+import { isDemoMode } from "@/lib/demo-mode";
+import { DemoEventPage } from "@/app/_demo/DemoEventPage";
 
 export const dynamic = "force-dynamic";
 
 // The organizer's page: QR code to put on screen + live list of who checked in.
 export default async function EventPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  if (isDemoMode()) return <DemoEventPage id={id} />; // demo: data lives in the browser
   const db = readDb();
   const event = db.events.find((e) => e.id === id);
   if (!event) notFound();

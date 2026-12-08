@@ -174,3 +174,30 @@ button:disabled {
   font-weight: 700;
   text-decoration: none;
 }
+
+/* Demo mode only (NEXT_PUBLIC_DEMO_MODE=1) */
+.demo-banner {
+  background: #fff4d6;
+  color: #5c4300;
+  border-bottom: 1px solid #f0dc9c;
+  padding: 8px 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.demo-banner-reset {
+  background: transparent;
+  color: #5c4300;
+  border: 1px solid #c9a94a;
+  padding: 4px 10px;
+  font-size: 0.85rem;
+}
+
+.demo-banner-reset:hover {
+  background: #fbe7ad;
+}

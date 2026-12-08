@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import "./globals.css";
+import { isDemoMode } from "@/lib/demo-mode";
+import { DemoBanner } from "./_demo/DemoBanner";
 
 export const metadata: Metadata = {
   title: "Aggie Check-in",
@@ -20,6 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="site-header">
           <Link href="/">👍 Aggie Check-in</Link>
         </header>
+        {isDemoMode() && <DemoBanner />}
         <main>{children}</main>
       </body>
     </html>

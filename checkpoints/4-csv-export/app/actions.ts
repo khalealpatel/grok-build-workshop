@@ -8,6 +8,7 @@ import { revalidatePath } from "next/cache";
 import { buildEvent } from "@/lib/events";
 import { checkIn } from "@/lib/checkin";
 import { newId, updateDb } from "@/lib/db";
+import { DEMO_SERVER_WRITE_ERROR, isDemoMode } from "@/lib/demo-mode";
 
 export type CreateEventState = { error?: string };
 
@@ -15,6 +16,7 @@ export async function createEventAction(
   _previous: CreateEventState,
   formData: FormData,
 ): Promise<CreateEventState> {
+  if (isDemoMode()) return { error: DEMO_SERVER_WRITE_ERROR };
   const result = buildEvent(
     {
       name: String(formData.get("name") ?? ""),
@@ -42,6 +44,7 @@ export async function checkInAction(
   _previous: CheckInState,
   formData: FormData,
 ): Promise<CheckInState> {
+  if (isDemoMode()) return { status: "error", error: DEMO_SERVER_WRITE_ERROR };
   const result = updateDb((db) => {
     if (!db.events.some((e) => e.id === eventId)) return null;
     const outcome = checkIn(

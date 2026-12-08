@@ -1,8 +1,10 @@
 import { readDb } from "@/lib/db";
+import { isDemoMode } from "@/lib/demo-mode";
 import { attendeesToCsv, csvFilename } from "@/lib/csv";
 
 // GET /api/events/:id/export -> downloads a .csv of everyone who checked in.
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
+  if (isDemoMode()) return new Response("Not available in demo mode", { status: 404 });
   const { id } = await params;
   const db = readDb();
   const event = db.events.find((e) => e.id === id);

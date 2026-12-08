@@ -9,6 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import type { Database } from "./types";
+import { DEMO_SERVER_WRITE_ERROR, isDemoMode } from "./demo-mode";
 
 function dataDir(): string {
   if (process.env.DATA_DIR) return process.env.DATA_DIR;
@@ -43,6 +44,8 @@ export function readDb(): Database {
  * moment can't overwrite each other.
  */
 export function updateDb<T>(change: (db: Database) => T): T {
+  // In demo mode the server must never save anything (see lib/demo-mode.ts).
+  if (isDemoMode()) throw new Error(DEMO_SERVER_WRITE_ERROR);
   const db = readDb();
   const result = change(db);
   fs.mkdirSync(dataDir(), { recursive: true });
