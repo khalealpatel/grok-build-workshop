@@ -16,7 +16,19 @@ How to run the 90-minute **Aggie Check-in** build night. The audience is mostly 
 | Helpers / mentors | 1 per 8 students | Walk the room, fix installs, never take over the keyboard for more than 30 seconds |
 | Timekeeper | 1 (can be a helper) | Holds up 5-minute and 1-minute cards during demos |
 
-TODO: Khaleal to fill in names, co-host orgs, date, room, and Grok Build account/credit setup for students.
+**Event details (fill in per event):**
+
+| | |
+| --- | --- |
+| Date and time | [fill in per event: date, start and end time] |
+| Room | [fill in per event: building and room number] |
+| Co-host orgs | [fill in per event: org names] |
+| Lead facilitator | [fill in per event: name] |
+| Co-host reps | [fill in per event: one name per org] |
+| Helpers | [fill in per event: names] |
+| Timekeeper | [fill in per event: name] |
+| Food | [fill in per event: what, who orders it, delivery time] |
+| Grok Build access for students | [fill in per event: how students get access and any credits] |
 
 ---
 
@@ -25,7 +37,8 @@ TODO: Khaleal to fill in names, co-host orgs, date, room, and Grok Build account
 ### One week out
 
 - [ ] Send the [signup form](templates/signup-form.md). It asks for laptop OS and whether Node is installed, so you know who needs help.
-- [ ] Confirm how students get Grok Build access. TODO: screenshot + exact steps from Khaleal (accounts, invites or credits, and what students install).
+- [ ] Confirm how students get Grok Build access: [fill in per event: accounts, invites or credits]. Everyone installs the Grok Build desktop app from grok.com/product/build (see the [pre-event email](#two-days-out-pre-event-email)).
+- [ ] Have a helper with a Windows laptop do Step 0 of the Student Guide. The Grok Build steps in the guides were written from a walkthrough on a Mac.
 - [ ] Book a room with power at every table and a projector. Ask the venue whether the guest Wi-Fi allows device-to-device connections (it often doesn't; see [Wi-Fi](#when-wi-fi-fails)).
 - [ ] Recruit helpers. One per 8 students. Each helper does the whole Student Guide on their own laptop before the night.
 
@@ -37,7 +50,7 @@ Send this to everyone who signed up:
 > 1. Install Node.js LTS from nodejs.org (any version 20.9 or newer).
 > 2. Download the workshop ZIP: github.com/khalealpatel/grok-build-workshop → Code → Download ZIP. Unzip it somewhere easy like Desktop or Documents (Windows: not inside OneDrive).
 > 3. In a terminal: `cd` into the `starter` folder, run `npm install`, then `npm run dev`, and open http://localhost:3000.
-> 4. Set up Grok Build: TODO: exact steps from Khaleal.
+> 4. Set up Grok Build: download the desktop app from grok.com/product/build, open it, and sign in (it opens your browser). Connect GitHub when asked and choose "Only select repositories". Then click the folder-plus icon next to "Repositories" in the left sidebar and pick the `starter` folder. [fill in per event: how to get access or credits]
 >
 > Stuck? Come 20 minutes early and we'll fix it with you. Bring your laptop charger.
 
@@ -106,9 +119,13 @@ Plan for it. Wi-Fi is the most likely thing to go wrong.
 The agent needs internet. If the venue Wi-Fi is down for everyone:
 
 - Switch the demo laptop to your phone hotspot. Keep building on the projector as a group: the room calls out the prompts, you type them.
-- Students can still explore the checkpoints: run `checkpoints/4-csv-export` locally and read the code with the "what does this file do" tables in each folder's README.
+- Students can still explore the checkpoints: run `checkpoints/4-csv-export` locally and read the code, using the file table in [`starter/README.md`](starter/README.md) as a map.
 
-TODO: screenshot + exact steps from Khaleal (what Grok Build shows when it's offline, and whether it has a lower-bandwidth mode).
+If only some people can't reach the agent:
+
+1. **Check the laptop is online:** open any website. If that fails, it's the Wi-Fi, not the agent: reconnect, or try a helper's hotspot.
+2. **Restart the app:** quit Grok Build completely, reopen it, and try the prompt again.
+3. **Still stuck after 2 minutes:** pair them with a neighbor so they keep building. Don't spend the step debugging their connection.
 
 ### Phones can't open the check-in link (but the laptop can)
 

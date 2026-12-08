@@ -30,9 +30,13 @@ npm install
 npm run dev
 ```
 
-Point Grok Build at that folder and continue with the next step.
+Then switch Grok Build to that folder:
 
-TODO: screenshot + exact steps from Khaleal (how to switch Grok Build to a different folder).
+1. In Grok Build's left sidebar, click the **folder-plus icon** next to **Repositories**.
+2. Pick the checkpoint's folder (for example `checkpoints/1-event-page`).
+3. In the **repo dropdown** above the prompt box, pick that folder.
+
+Continue with the next step from there.
 
 ---
 
@@ -62,11 +66,14 @@ TODO: screenshot + exact steps from Khaleal (how to switch Grok Build to a diffe
 
    Open http://localhost:3000. You should see "Aggie Check-in" and "Nothing here yet."
 
-4. **Open Grok Build in the `starter` folder.**
+4. **Install Grok Build and open the `starter` folder.** Grok Build is a desktop app.
+   1. Download it from [grok.com/product/build](https://grok.com/product/build), install it, and open it.
+   2. Sign in. This happens in your web browser; come back to the app when you're done.
+   3. Connect GitHub when it asks. Choose **Only select repositories**.
+   4. In the left sidebar, click the **folder-plus icon** next to **Repositories** and pick the `starter` folder (inside the `grok-build-workshop` folder you downloaded).
+   5. Look at the dropdowns above the prompt box. The **repo** dropdown should show `starter`. Leave the branch dropdown and the third one (it says **This Mac** on a Mac) as they are.
 
-   TODO: screenshot + exact steps from Khaleal (installing/opening Grok Build, signing in, and opening the `starter` folder).
-
-5. **Say hi to the agent.** Try a first prompt that changes nothing risky:
+5. **Say hi to the agent.** Click the prompt box (it says "Plan, Build, / for skills, @ for context"). Leave the model picker next to it as it is. You won't need the buttons under the box (Plan New Idea, Multitask, Run in Cloud) for the main steps. Type a first prompt that changes nothing risky and send it:
 
    > Read AGENTS.md and lib/types.ts, then explain in 3 sentences what this app is going to be.
 
@@ -82,7 +89,11 @@ TODO: screenshot + exact steps from Khaleal (how to switch Grok Build to a diffe
 - **Ask why.** "Explain what you just changed like I've never coded" is a great prompt.
 - **Undo is fine.** If a change made things worse, ask the agent to undo it, or jump to a checkpoint.
 
-TODO: screenshot + exact steps from Khaleal (how to accept/reject or undo a change in Grok Build).
+### When a change goes wrong
+
+1. **Ask what changed:** "Which files did you just change, and what did you change in each?"
+2. **Ask for an undo:** "Undo your last change and put those files back the way they were." Then refresh the browser and check.
+3. **Still broken after two tries?** Don't keep digging. Stop the app and [jump to the checkpoint](#jumping-to-a-checkpoint) for the step you're on.
 
 ---
 
@@ -190,7 +201,9 @@ Then try it: create an event called "Test Night" and click around.
    The first time, it asks you to log in (a browser window opens) and a few setup questions. Press **Enter** to accept each default.
 4. When it finishes, it prints a link ending in `.vercel.app`. Open it on your phone using **cellular data**, create an event, scan the QR code, and check in.
 
-TODO: screenshot + exact steps from Khaleal (if Grok Build can deploy to Vercel for you, or has its own way to run terminal commands, swap in those steps here).
+Run these commands in your own terminal (Terminal on Mac, PowerShell or Command Prompt on Windows), the same one you used for `npm run dev`.
+
+Grok Build's home screen also offers **Deploy my prototype** ("Put it on a live link anyone can open"). Tonight we use the Vercel steps above so everyone deploys the same way and the troubleshooting below applies.
 
 **Done looks like:** someone not on your Wi-Fi can open your `.vercel.app` link, check in, and you see their name appear.
 
