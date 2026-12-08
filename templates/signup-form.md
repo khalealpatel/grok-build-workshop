@@ -7,7 +7,11 @@ Copy these into Google Forms, Microsoft Forms, or your org's signup tool. Questi
 **Grok Build Night @ Texas A&M**
 Build and deploy your first app in 90 minutes, no experience needed. Bring a laptop (Mac or Windows) and its charger.
 
-TODO: Khaleal to fill in date, time, room, co-host orgs, and food.
+- **When:** [fill in per event: date and time]
+- **Where:** [fill in per event: building and room]
+- **Hosted by:** [fill in per event: co-host org names]
+- **Food:** [fill in per event: what's being served]
+- **Grok Build access:** [fill in per event: how attendees get access or credits]
 
 ---
 
@@ -17,7 +21,7 @@ TODO: Khaleal to fill in date, time, room, co-host orgs, and food.
 2. **TAMU email** (required). Short answer. *We'll send setup steps here.*
 3. **Major** (required). Short answer.
 4. **Year** (required). Multiple choice: Freshman / Sophomore / Junior / Senior / Grad student / Other
-5. **Which org(s) are you part of?** Checkboxes: TODO: co-host orgs / None of these / Other: ___
+5. **Which org(s) are you part of?** Checkboxes: [fill in per event: one option per co-host org] / None of these / Other: ___
 6. **How did you hear about this?** Checkboxes: Org GroupMe or Discord / Instagram / Friend / Professor or class / Flyer / Other: ___
 
 ### Your setup (so we can help you before the night)
