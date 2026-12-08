@@ -155,4 +155,55 @@ Then try it: create an event called "Test Night" and click around.
 
 ---
 
-<!-- Steps 1-4 and deploying are added below as each checkpoint lands. -->
+## Step 4: Export to CSV
+
+**Goal:** a **Download CSV** button on the event page saves a spreadsheet of everyone who checked in.
+
+**Prompt idea:**
+
+> Add a "Download CSV" button on the event page. It should download a file named after the event with columns Name, Email, and Checked in at, one row per attendee in check-in order. Make sure names with commas or quotes don't break the columns, and that a cell starting with = can't run as a spreadsheet formula. Put the CSV formatting in a plain function in lib/csv.ts and write a few tests for it.
+
+**Done looks like:**
+
+- Clicking **Download CSV** saves a file like `howdy-week-2026-12-10-attendees.csv` (it doesn't just show text in the browser).
+- It opens in Excel, Numbers, or Google Sheets (File → Import) with three neat columns.
+- Check in someone named `Smith, Jr.` and download again: the name is still in one cell.
+
+**Common mistake:** the button opens a page full of comma-separated text instead of downloading a file. The server isn't telling the browser "this is a download." Tell the agent: *"The CSV opens in the browser. Send it with a Content-Disposition: attachment header so it downloads."*
+
+**Behind? Jump in:** [`checkpoints/4-csv-export`](checkpoints/4-csv-export). This is the finished app, and it has tests: run `npm test` to see 25 green checks (needs Node 22 or newer).
+
+---
+
+## Step 5: Deploy to Vercel
+
+**Goal:** your app has a real `https://` link that works on any phone, on any network.
+
+1. **Make a free Vercel account** at [vercel.com/signup](https://vercel.com/signup) (signing up with GitHub is quickest).
+2. **Stop the app** (`Ctrl + C`). Make sure you're in your app's folder, the one with `package.json` in it.
+3. **Deploy:**
+
+   ```bash
+   npx vercel --prod
+   ```
+
+   The first time, it asks you to log in (a browser window opens) and a few setup questions. Press **Enter** to accept each default.
+4. When it finishes, it prints a link ending in `.vercel.app`. Open it on your phone using **cellular data**, create an event, scan the QR code, and check in.
+
+TODO: screenshot + exact steps from Khaleal (if Grok Build can deploy to Vercel for you, or has its own way to run terminal commands, swap in those steps here).
+
+**Done looks like:** someone not on your Wi-Fi can open your `.vercel.app` link, check in, and you see their name appear.
+
+**Common mistake:** check-ins disappear after a while on the deployed site, or a name doesn't show up right away. That's expected: Vercel only lets the app save to a temporary folder that can be wiped and isn't shared between Vercel's servers. It's fine for tonight's demo. For a real club event, ask the agent to switch `lib/db.ts` to a hosted database (and do the [sign-in challenge](stretch/03-sign-in.md) so strangers can't download your CSV).
+
+Other things that go wrong:
+
+- **"No framework detected" or the build fails right away:** you ran the command in the wrong folder. `cd` into the folder that has `package.json`.
+- **Your phone asks you to log in to Vercel:** you opened a preview link. Use the link printed after `npx vercel --prod`.
+
+---
+
+## Finished early?
+
+Pick a challenge from [`stretch/`](stretch/): dark mode, event capacity, sign-in, email reminders, or an analytics page.
+
