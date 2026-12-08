@@ -109,4 +109,30 @@ Then try it: create an event called "Test Night" and click around.
 
 ---
 
+## Step 2: QR code check-in
+
+**Goal:** the event page shows a QR code. Scanning it opens a check-in form on your phone. Checking in twice with the same email doesn't create a duplicate.
+
+**Prompt idea:**
+
+> On the event page, show a big QR code that links to a check-in page at /events/[id]/checkin. Use the qrcode npm package. The link has to work from a phone on the same Wi-Fi, so don't use "localhost" in it: use this laptop's network IP address instead. The check-in page should be phone-friendly and ask for name and email. If the same email checks in twice for the same event (ignore capital letters and spaces), don't add it again: show "You're already checked in." Put the check-in rules in a plain function in lib/checkin.ts.
+
+**Done looks like:**
+
+- The event page shows a QR code and, under it, a link starting with `http://` and numbers like `192.168...` or `10...` (not `localhost`).
+- Scanning with your phone's camera opens the check-in form. Submitting shows "You're checked in!"
+- Checking in again with the same email (try it in CAPS) says "You're already checked in."
+- `.data/db.json` now has an `attendees` list with one entry per person.
+
+**Common mistake:** the phone says "can't connect" or "site can't be reached." Check, in this order:
+
+1. **Does the link under the QR code say `localhost`?** A phone can't reach your laptop that way. Tell the agent: *"The QR link uses localhost. Use the laptop's network IP address instead."*
+2. **Is your phone on the same Wi-Fi as your laptop?** Not cellular data, not a different network.
+3. **Campus Wi-Fi may block phone-to-laptop connections.** That's not your fault. Click the link under the QR code (or open it in a private window) to test on your laptop, and scan for real after you deploy in Step 5. Your facilitator may have a hotspot too.
+4. **Mac only:** if a popup asks to allow incoming connections for `node`, click **Allow**.
+
+**Behind? Jump in:** [`checkpoints/2-qr-checkin`](checkpoints/2-qr-checkin)
+
+---
+
 <!-- Steps 1-4 and deploying are added below as each checkpoint lands. -->
