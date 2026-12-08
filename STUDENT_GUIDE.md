@@ -135,4 +135,24 @@ Then try it: create an event called "Test Night" and click around.
 
 ---
 
+## Step 3: Live attendee list
+
+**Goal:** the organizer's event page shows who has checked in, and new names pop up by themselves without refreshing.
+
+**Prompt idea:**
+
+> Under the QR code on the event page, show how many people have checked in and a list of their names with the time they checked in, newest first. Make it update by itself every 3 seconds without reloading the page, using a small API route that returns the attendees as JSON. Don't show emails in the list because it will be on a projector. On the home page, show how many people checked in to each event.
+
+**Done looks like:**
+
+- The event page says "0 checked in" and "Nobody yet."
+- Check in from your phone (or another browser tab). Within a few seconds the count goes up and the name appears, **without** you refreshing the organizer page.
+- No email addresses are on screen.
+
+**Common mistake:** the list only changes when you press refresh. The agent built a list that loads once. Tell it: *"The attendee list should update automatically every 3 seconds without a page reload."* If it then says something about `"use client"`, that's normal: auto-updating needs code that runs in the browser.
+
+**Behind? Jump in:** [`checkpoints/3-attendee-list`](checkpoints/3-attendee-list)
+
+---
+
 <!-- Steps 1-4 and deploying are added below as each checkpoint lands. -->
