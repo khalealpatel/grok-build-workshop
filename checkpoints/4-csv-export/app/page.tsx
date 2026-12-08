@@ -2,11 +2,14 @@ import Link from "next/link";
 import { readDb } from "@/lib/db";
 import { formatEventDate } from "@/lib/events";
 import { CreateEventForm } from "./CreateEventForm";
+import { isDemoMode } from "@/lib/demo-mode";
+import { DemoHome } from "./_demo/DemoHome";
 
 // Always read fresh data (don't cache this page at build time).
 export const dynamic = "force-dynamic";
 
 export default function HomePage() {
+  if (isDemoMode()) return <DemoHome />; // demo: data lives in the browser
   const { events, attendees } = readDb();
   const newestFirst = [...events].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 
