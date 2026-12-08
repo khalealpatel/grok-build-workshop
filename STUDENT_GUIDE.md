@@ -86,4 +86,27 @@ TODO: screenshot + exact steps from Khaleal (how to accept/reject or undo a chan
 
 ---
 
+## Step 1: Create an event
+
+**Goal:** an organizer fills in a form (name, date, location) and gets a page for that event.
+
+**Prompt idea:**
+
+> On the home page, add a form to create an event with a name, a date, and an optional location. Save it with lib/db.ts. After I submit, take me to a page for that event at /events/[id] that shows its details. Also list all events on the home page, newest first, with links to their pages.
+
+Then try it: create an event called "Test Night" and click around.
+
+**Done looks like:**
+
+- The home page has a "Create an event" form.
+- Submitting it takes you to `/events/` plus a short code, showing the name, date and location.
+- Going back home, your event is in the list. Refresh: it's still there.
+- Bonus: open `.data/db.json` in your editor and you'll see your event saved as text.
+
+**Common mistake:** the event disappears when you refresh, or only shows in one browser. That means the agent saved it in the browser (localStorage) instead of on the server. Phones can't see your laptop's browser storage, so check-in won't work later. Tell the agent: *"Save events with updateDb from lib/db.ts, not localStorage."*
+
+**Behind? Jump in:** [`checkpoints/1-event-page`](checkpoints/1-event-page)
+
+---
+
 <!-- Steps 1-4 and deploying are added below as each checkpoint lands. -->
