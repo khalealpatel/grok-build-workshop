@@ -52,6 +52,11 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
 
       <section className="card">
         <AttendeeList eventId={id} initialAttendees={attendees} />
+        <p style={{ marginTop: 16 }}>
+          <a className="button button-secondary" href={`/api/events/${id}/export`} download>
+            Download CSV
+          </a>
+        </p>
       </section>
     </>
   );
