@@ -58,6 +58,7 @@ Send this to everyone who signed up:
 
 - [ ] USB drives with the repo ZIP, the Node.js LTS installers (Mac `.pkg`, Windows `.msi`), and **pre-installed** copies of `starter/` and `checkpoints/4-csv-export/` per platform (`node_modules` is platform-specific: make one on a Mac (Apple silicon) and one on Windows x64).
 - [ ] Phone hotspot (charged) for the demo laptop.
+- [ ] **Test a deployed `.vercel.app` link in the actual room, on the campus Wi-Fi**, on both a laptop and a phone. If it fails with a certificate error, plan for the [hotspot fallback](#vercelapp-links-fail-with-a-certificate-error-on-campus-wi-fi) for the opening demo, deploy testing, and the demo round.
 - [ ] Your own laptop: all five folders installed (`npm install` in each), and `checkpoints/4-csv-export` deployed to Vercel, so the opening demo works with zero Wi-Fi.
 
 ---
@@ -135,6 +136,17 @@ This is **client isolation**: campus and venue Wi-Fi often block devices from ta
 - Real phone scanning happens after deploy (Step 5), over the internet.
 - If you want phones to work locally anyway: put the laptop **and** the phone on the same phone hotspot, restart `npm run dev`, and reload the event page so the QR code picks up the new address.
 
+### `.vercel.app` links fail with a certificate error on campus Wi-Fi
+
+On Texas A&M campus Wi-Fi, `*.vercel.app` links can be intercepted by Cisco Umbrella (the campus network filter). The page then fails with a certificate or "your connection is not private" error. The app is fine; the network is getting in the way. Don't click through the warning.
+
+- **Test before the event:** open a deployed link in the actual room, on the campus Wi-Fi, before doors open. It's on the Day of checklist above.
+- **Fallback:** open the deployed link on **cellular data** or a **phone hotspot**.
+  - **Phones** (scanning the QR code): turn Wi-Fi off and use cellular.
+  - **Laptops** (testing a deploy in Step 5): join a phone hotspot just long enough to open the link.
+  - **Projector laptop:** if the room test failed, put it on your hotspot before the opening demo and the demo round, and keep it there.
+- **Tell helpers:** if a student's freshly deployed link shows a certificate error on campus Wi-Fi, their deploy probably worked. Check it on cellular before debugging anything.
+
 ### Common install problems
 
 | Symptom | Fix |
@@ -159,7 +171,7 @@ Ten minutes, 4–6 demos of about 90 seconds each. The goal is to celebrate, not
 **Setup (during deploy, 1:10):**
 
 - Put up a short form or shared doc: "Want to demo? Paste your `.vercel.app` link." Take the first 6, favoring people who've never coded and a mix of co-host orgs.
-- Demos run from **your** laptop on the projector by opening their link, so nobody swaps HDMI cables.
+- Demos run from **your** laptop on the projector by opening their link, so nobody swaps HDMI cables. If the room test showed [certificate errors on campus Wi-Fi](#vercelapp-links-fail-with-a-certificate-error-on-campus-wi-fi), put that laptop on your hotspot first, and tell the room to scan with Wi-Fi off.
 
 **Each demo (90 seconds):**
 
