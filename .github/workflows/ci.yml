@@ -29,7 +29,7 @@ jobs:
       - name: Install
         run: npm ci
 
-      - name: Test (check-in, duplicate check-in, CSV export)
+      - name: Test (check-in, duplicate check-in, CSV export, demo mode)
         run: npm test
 
       - name: Build
@@ -37,3 +37,8 @@ jobs:
 
       - name: Type check
         run: npm run typecheck
+
+      - name: Build in demo mode (the public live demo)
+        run: npm run build
+        env:
+          NEXT_PUBLIC_DEMO_MODE: "1"
