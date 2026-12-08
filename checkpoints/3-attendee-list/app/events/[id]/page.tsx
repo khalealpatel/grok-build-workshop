@@ -5,18 +5,24 @@ import QRCode from "qrcode";
 import { readDb } from "@/lib/db";
 import { formatEventDate } from "@/lib/events";
 import { checkInUrl } from "@/lib/checkin-url";
+import { AttendeeList } from "./AttendeeList";
 
 export const dynamic = "force-dynamic";
 
-// The organizer's page: put this on the projector so people can scan the QR code.
+// The organizer's page: QR code to put on screen + live list of who checked in.
 export default async function EventPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const event = readDb().events.find((e) => e.id === id);
+  const db = readDb();
+  const event = db.events.find((e) => e.id === id);
   if (!event) notFound();
 
   const h = await headers();
   const url = checkInUrl(id, h.get("x-forwarded-host") ?? h.get("host"), h.get("x-forwarded-proto"));
   const qrSvg = await QRCode.toString(url, { type: "svg", margin: 1, color: { dark: "#500000" } });
+
+  const attendees = db.attendees
+    .filter((a) => a.eventId === id)
+    .map(({ name, checkedInAt }) => ({ name, checkedInAt }));
 
   return (
     <>
@@ -42,6 +48,10 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
           Phones must be on the same Wi-Fi as this laptop. Won&apos;t load? Open the link in
           another browser tab to test, or deploy to Vercel.
         </p>
+      </section>
+
+      <section className="card">
+        <AttendeeList eventId={id} initialAttendees={attendees} />
       </section>
     </>
   );
