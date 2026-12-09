@@ -4,6 +4,8 @@
 
 Everything you need to run a 90-minute build night at Texas A&M, co-hosted by student orgs. Students who have never built an app use **Grok Build**, an AI coding agent, to build and deploy **Aggie Check-in**: a QR check-in app for club events.
 
+**On my portfolio:** [khalealpatel.com/projects/grok-build-workshop](https://khalealpatel.com/projects/grok-build-workshop)
+
 - **Organizers** create an event and put its QR code on the projector.
 - **Attendees** scan it and check in from their phone in about 10 seconds.
 - **The organizer** watches a live attendee list and downloads it as a CSV.
